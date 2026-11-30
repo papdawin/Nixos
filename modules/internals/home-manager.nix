@@ -18,6 +18,7 @@
       programs.zsh = {
         enable = true;
         enableCompletion = true;
+        shellAliases.hermes = "command hermes --in .";
         autosuggestion = {
           enable = true;
           strategy = [ "history" "completion" ];

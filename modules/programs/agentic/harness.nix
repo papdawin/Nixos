@@ -76,7 +76,14 @@ in
     };
 
     settings = {
-      model = primaryModel // { context_length = 1050000; };
+      terminal.cwd = ".";
+
+            mcp_servers.github = {
+        url = "https://api.githubcopilot.com/mcp/";
+        headers.Authorization = "Bearer \${GITHUB_PERSONAL_ACCESS_TOKEN}";
+      };
+
+      model = primaryModel // (if hostName == "desktop" then { context_length = 1050000; } else { }) // { context_length = 1050000; };
 
       browser.executable_path = browserPath;
 
