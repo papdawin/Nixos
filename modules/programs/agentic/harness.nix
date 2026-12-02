@@ -78,9 +78,18 @@ in
     settings = {
       terminal.cwd = ".";
 
-            mcp_servers.github = {
+      mcp_servers.github = {
         url = "https://api.githubcopilot.com/mcp/";
         headers.Authorization = "Bearer \${GITHUB_PERSONAL_ACCESS_TOKEN}";
+      };
+
+      mcp_servers.qnap_nas = {
+        command = "/home/papdawin/.local/share/qnap-mcp/qmcp-package/qmcp";
+        tools = {
+          include = [ "query_load_avg" "query_top_processes" "list_storages" "get_system_info" "get_system_server_name" "list_disks" "get_pool_usage_history" "get_qts_volume_usage_history" ];
+          resources = false;
+          prompts = false;
+        };
       };
 
       model = primaryModel // (if hostName == "desktop" then { context_length = 1050000; } else { }) // { context_length = 1050000; };
